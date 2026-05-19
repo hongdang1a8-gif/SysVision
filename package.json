@@ -1,0 +1,48 @@
+{
+  "name": "sysvision",
+  "version": "1.0.0",
+  "description": "System hardware monitor for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "electron": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "systeminformation": "^5.23.5"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.gganti.sysvision",
+    "productName": "SysVision",
+    "asar": false,
+    "files": [
+      "**/*",
+      "!vendor/**",
+      "!*.md",
+      "!.git/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/",
+        "to": "vendor/"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "requireAdministrator"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "installerLanguages": [
+        "en_US"
+      ]
+    }
+  }
+}
